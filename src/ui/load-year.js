@@ -52,6 +52,7 @@ export function loadYear(list, name) {
     quarter.sum = qs[quarterIndex];
     const e = byId('labels').children[quarterIndex];
 
+    e.setAttribute('aria-pressed', false);
     e.children[0].textContent = quarter.name;
     e.children[1].textContent = contributionsText(qs[quarterIndex]);
   });

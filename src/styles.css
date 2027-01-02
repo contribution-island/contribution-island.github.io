@@ -566,6 +566,10 @@ summary span {
 #labels button:hover {
   background: var(--hover);
 }
+#labels button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--panel);
+}
 .present #side,
 .present #dock,
 .present #labels,

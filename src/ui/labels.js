@@ -12,8 +12,8 @@ export function updateLabels() {
     state.view !== 'street' &&
     !state.inCalendar &&
     !state.calendarMorph &&
-    !state.playing &&
-    state.zoom > 0.7;
+    !state.playing;
+  const far = state.zoom > 0.7;
   const v = new THREE.Vector3();
   const used = [];
   const head = document.querySelector('header').getBoundingClientRect();
@@ -29,10 +29,12 @@ export function updateLabels() {
   [...byId('labels').children].forEach((e, i) => {
     const quarter = QUARTERS[i];
     const s = i > 3 ? state.sites[state.busiestDays[i - 4]] : null;
+    const picked = i < 4 && state.selectedQuarter === i + 1; // stays up close, to turn it off again
     const show =
       on &&
+      (far || picked) &&
       (i < 4
-        ? state.clock >= quarter.from && (wide || !state.heatmap)
+        ? state.clock >= quarter.from && (wide || !state.heatmap || picked)
         : state.heatmap &&
           s &&
           state.clock >= state.busiestDays[i - 4] &&
