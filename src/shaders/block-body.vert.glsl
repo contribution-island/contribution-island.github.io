@@ -1,0 +1,15 @@
+float bt = aH > 1999. && uLand > .5 ? -40. : aT;
+float q = uLead > .01 ? clamp((uT - bt + uLead) / uLead, 0., 1.) : step(bt, uT);
+float e = 1. - pow(1. - q, 3.);
+vec3 transformed = position * (q <= 0. ? 0. : mix(.3, 1., e));
+transformed.y += (aK > 4.5 ? -24. : 24.) * (1. - e) / instanceMatrix[1][1];
+vec3 at = instanceMatrix[3].xyz;
+if (aK > .2 && aK < .4) transformed.x += sin(uClock * 1.3 + at.x * .35 + at.z * .2) * .05 * (position.y + .5);
+vH = aH;
+vWild = uLand > .5 && aH > 1999. && aK < 1.5 && aT > uT - 1. ? 1. : 0.;
+vId = fract(sin(dot(at, vec3(12.9, 78.2, 37.7))) * 4375.5);
+vP = (instanceMatrix * vec4(position, 1.)).xyz - normal * .02;
+vF = normal;
+vK = aK;
+vUp = (.5 - position.y) * instanceMatrix[1][1];
+vDn = (.5 + position.y) * instanceMatrix[1][1];
