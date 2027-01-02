@@ -1,3 +1,4 @@
+import { byId } from '../lib/dom.js';
 import { uniforms } from '../render/uniforms.js';
 import { state } from '../state.js';
 import { drawCalendar } from './calendar.js';
@@ -25,6 +26,9 @@ export function pickPart(q, m) {
   document
     .querySelectorAll('.qb')
     .forEach((b) => b.setAttribute('aria-pressed', +b.dataset.q === q));
+  [...byId('labels').children]
+    .slice(0, 4)
+    .forEach((e, i) => e.setAttribute('aria-pressed', i + 1 === q));
   drawCalendar();
 }
 

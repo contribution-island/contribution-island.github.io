@@ -213,10 +213,15 @@ export function wireControls() {
     e.onblur = () => hi(0);
 
     e.onclick = () => {
+      hi(0);
+      if (i < 4 && state.selectedQuarter === i + 1) {
+        pickPart(0, 0);
+        setView(state.view); // back to the whole island
+        return;
+      }
       if (i < 4) {
         pickPart(i + 1, 0);
       }
-      hi(0);
       const s = i < 4 ? QUARTERS[i] : state.sites[state.busiestDays[i - 4]];
 
       flyTo([s.x, i < 4 ? 6 : s.y + 4, s.z], i < 4 ? 0.42 : 0.24);
@@ -274,7 +279,15 @@ export function wireControls() {
   }
   byId('morph').onclick = toggleCalendar;
   byId('next').onclick = () => standInTown(eye.q + 1);
-  document.querySelectorAll('[data-v]').forEach((b) => (b.onclick = () => setView(b.dataset.v)));
+  document.querySelectorAll('[data-v]').forEach(
+    (b) =>
+      (b.onclick = () => {
+        if (state.inCalendar && b.dataset.v !== 'street') {
+          toggleCalendar(); // camera views show the island; street view leaves the calendar itself
+        }
+        setView(b.dataset.v);
+      }),
+  );
   byId('day').oninput = (e) => goToDay(+e.target.value);
 
   const cal = byId('cal');

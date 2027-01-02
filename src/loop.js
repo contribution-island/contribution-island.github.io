@@ -109,7 +109,8 @@ export function frame(now) {
 
   state.sheetPosition += (ws - state.sheetPosition) * (1 - Math.exp(-dt * 6));
   state.tiles.visible = tileUniforms.uShow.value > 0.02 && state.view !== 'street';
-  if (!reducedMotion && !pointers.size && state.view === 'orbit') {
+  // Turning during a camera move would keep the move from ever arriving
+  if (!reducedMotion && !pointers.size && !state.cameraGoal && state.view === 'orbit') {
     state.theta += dt * 0.16;
   }
 
