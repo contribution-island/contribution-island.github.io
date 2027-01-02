@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Contribution island</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta property="og:title" content="Contribution island" />
+    <meta property="og:image" content="https://contribution-island.github.io/thumb.jpg" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Pixelify+Sans:wght@500;700&display=swap"
+    />
+  </head>
+  <body class="start">
+    <script>
+      // Before the first paint: sunset on the start screen, the island's own daylight everywhere else
+      document.body.classList.toggle('dusk', location.pathname === '/');
+    </script>
+    <div id="dusk"></div>
+    <div id="sky"></div>
+    <main id="start">
+      <img id="start-island" src="/island.svg" width="1600" height="1088" alt="" loading="lazy" />
+      <div class="panel">
+        <form id="start-form" novalidate>
+          <h1>Contribution island</h1>
+          <p>
+            See a year of GitHub contributions as a floating island. Every day builds something.
+          </p>
+          <label for="user">GitHub username</label>
+          <input
+            id="user"
+            name="user"
+            autocomplete="username"
+            autocapitalize="none"
+            spellcheck="false"
+            aria-describedby="start-error"
+          />
+          <label for="year">Year</label>
+          <select id="year" name="year" aria-describedby="start-error"></select>
+          <p id="start-error" role="alert"></p>
+          <button id="start-go" class="main">Grow island</button>
+        </form>
+      </div>
+      <div id="loading" role="status">
+        <div class="growing" aria-hidden="true">
+          <svg viewBox="0 0 40 46">
+            <path d="M20 0 40 11.5 20 23 0 11.5z" />
+            <path d="M0 11.5 20 23V46L0 34.5z" />
+            <path d="M40 11.5 20 23V46L40 34.5z" />
+          </svg>
+          <svg viewBox="0 0 40 46">
+            <path d="M20 0 40 11.5 20 23 0 11.5z" />
+            <path d="M0 11.5 20 23V46L0 34.5z" />
+            <path d="M40 11.5 20 23V46L40 34.5z" />
+          </svg>
+          <svg viewBox="0 0 40 46">
+            <path d="M20 0 40 11.5 20 23 0 11.5z" />
+            <path d="M0 11.5 20 23V46L0 34.5z" />
+            <path d="M40 11.5 20 23V46L40 34.5z" />
+          </svg>
+          <svg viewBox="0 0 40 46">
+            <path d="M20 0 40 11.5 20 23 0 11.5z" />
+            <path d="M0 11.5 20 23V46L0 34.5z" />
+            <path d="M40 11.5 20 23V46L40 34.5z" />
+          </svg>
+          <svg viewBox="0 0 40 46">
+            <path d="M20 0 40 11.5 20 23 0 11.5z" />
+            <path d="M0 11.5 20 23V46L0 34.5z" />
+            <path d="M40 11.5 20 23V46L40 34.5z" />
+          </svg>
+          <svg viewBox="0 0 40 46">
+            <path d="M20 0 40 11.5 20 23 0 11.5z" />
+            <path d="M0 11.5 20 23V46L0 34.5z" />
+            <path d="M40 11.5 20 23V46L40 34.5z" />
+          </svg>
+          <svg viewBox="0 0 40 46">
+            <path d="M20 0 40 11.5 20 23 0 11.5z" />
+            <path d="M0 11.5 20 23V46L0 34.5z" />
+            <path d="M40 11.5 20 23V46L40 34.5z" />
+          </svg>
+          <svg viewBox="0 0 40 46">
+            <path d="M20 0 40 11.5 20 23 0 11.5z" />
+            <path d="M0 11.5 20 23V46L0 34.5z" />
+            <path d="M40 11.5 20 23V46L40 34.5z" />
+          </svg>
+          <svg viewBox="0 0 40 46">
+            <path d="M20 0 40 11.5 20 23 0 11.5z" />
+            <path d="M0 11.5 20 23V46L0 34.5z" />
+            <path d="M40 11.5 20 23V46L40 34.5z" />
+          </svg>
+        </div>
+        <h1 id="loading-title"></h1>
+        <p id="loading-text"></p>
+      </div>
+    </main>
+    <canvas
+      id="c"
+      aria-label="Floating voxel island. Drag to turn it, scroll or pinch to zoom, click anything to see why it is there."
+    ></canvas>
+    <svg id="lines" aria-hidden="true"></svg>
+    <div id="labels"></div>
+    <header>
+      <h1>Contribution island</h1>
+      <p><span id="sub"></span><a id="home" href="/">Another island</a></p>
+    </header>
+    <aside id="side" aria-label="Year and landmarks">
+      <details id="dYear" name="side" class="panel" open>
+        <summary>Year in numbers</summary>
+        <div class="in" id="stats"></div>
+      </details>
+      <details id="dLand" name="side" class="panel">
+        <summary>Landmarks<span id="got"></span></summary>
+        <ul id="ach"></ul>
+      </details>
+      <details id="dShare" name="side" class="panel">
+        <summary>Share and data</summary>
+        <div class="in">
+          <button id="present">Present full screen</button
+          ><button id="story">Watch the 27-second story</button
+          ><button id="rec">Record the story as video</button>
+          <button id="shot">Save a picture</button>
+          <select id="size" aria-label="Picture size">
+            <option value="3840x2160">Wide, 3840 × 2160</option>
+            <option value="2160x2160">Square, 2160 × 2160</option>
+            <option value="1200x630">Link preview, 1200 × 630</option>
+          </select>
+          <select id="plight" aria-label="Picture light">
+            <option value="dusk">In sunset light</option>
+            <option value="day">In daylight</option>
+            <option value="night">At night</option>
+          </select>
+          <p id="note" role="status"></p>
+          <p id="perf"></p>
+        </div>
+      </details>
+    </aside>
+    <div id="fog"></div>
+    <div id="cap" aria-live="polite"></div>
+    <button id="exit">Exit</button>
+
+    <div id="walk">
+      <span class="panel">Drag to look. Scroll or W A S D to walk.</span
+      ><button id="next" class="main">Next town</button>
+    </div>
+    <section id="dock" class="panel" aria-label="Timeline and views">
+      <div class="dk">
+        <div class="cl">
+          <canvas id="cal" height="100" aria-hidden="true"></canvas
+          ><input
+            type="range"
+            id="day"
+            min="0"
+            max="364"
+            value="364"
+            aria-label="Day of the year"
+          />
+          <div id="kinds"></div>
+        </div>
+        <div class="rd">
+          <h2 id="when"></h2>
+          <p id="what"></p>
+          <b id="total" class="n"></b
+          ><button id="goto" style="visibility: hidden">Fly there</button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="g" role="group" aria-labelledby="ga">
+          <small id="ga">Year</small>
+          <div class="seg">
+            <button id="play" class="main">Play the year</button
+            ><select id="speed" aria-label="Playback speed">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+              <option value="4">4×</option></select
+            ><button id="morph" aria-pressed="false">Calendar</button
+            ><button id="export">Export</button>
+          </div>
+        </div>
+        <div class="g" role="group" aria-labelledby="gc">
+          <small id="gc">Camera</small>
+          <div class="seg">
+            <button data-v="diorama">Diorama</button><button data-v="top">Top-down</button
+            ><button data-v="orbit">Orbit</button><button data-v="street">Street</button>
+          </div>
+        </div>
+        <div class="g" role="group" aria-labelledby="gl">
+          <small id="gl">Light</small>
+          <div class="seg">
+            <button data-l="day">Day</button><button data-l="dusk">Sunset</button
+            ><button data-l="night">Night</button>
+          </div>
+        </div>
+        <div class="g" role="group" aria-labelledby="gn">
+          <small id="gn">Analytics</small>
+          <div class="seg"><button id="heat" aria-pressed="false">Heatmap</button></div>
+        </div>
+      </div>
+    </section>
+    <div id="tip" class="panel" role="status"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
